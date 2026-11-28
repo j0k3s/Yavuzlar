@@ -149,29 +149,25 @@ function getFilePermissions($file) {
     $perms = fileperms($file);
     $info = '';
 
-    // Dosya türü
     switch ($perms & 0xF000) {
-        case 0xC000: $info = 'S'; break; // Soket
-        case 0xA000: $info = 'L'; break; // Sembolik Bağlantı
-        case 0x8000: $info = '-'; break; // Normal
-        case 0x6000: $info = 'B'; break; // Blok özel
-        case 0x4000: $info = 'D'; break; // Dizin
-        case 0x2000: $info = 'C'; break; // Karakter özel
-        case 0x1000: $info = 'P'; break; // FIFO pipe
-        default: $info = 'U'; break; // Bilinmeyen
+        case 0xC000: $info = 'S'; break;
+        case 0xA000: $info = 'L'; break;
+        case 0x8000: $info = '-'; break;
+        case 0x6000: $info = 'B'; break;
+        case 0x4000: $info = 'D'; break;
+        case 0x2000: $info = 'C'; break;
+        case 0x1000: $info = 'P'; break;
+        default: $info = 'U'; break;
     }
 
-    // Sahibi
     $info .= (($perms & 0x0100) ? 'r' : '-');
     $info .= (($perms & 0x0080) ? 'w' : '-');
     $info .= (($perms & 0x0040) ? (($perms & 0x0800) ? 's' : 'x' ) : (($perms & 0x0800) ? 'S' : '-'));
 
-    // Grup
     $info .= (($perms & 0x0020) ? 'r' : '-');
     $info .= (($perms & 0x0010) ? 'w' : '-');
     $info .= (($perms & 0x0008) ? (($perms & 0x0400) ? 's' : 'x' ) : (($perms & 0x0400) ? 'S' : '-'));
 
-    // Dünya
     $info .= (($perms & 0x0004) ? 'r' : '-');
     $info .= (($perms & 0x0002) ? 'w' : '-');
     $info .= (($perms & 0x0001) ? (($perms & 0x0200) ? 't' : 'x' ) : (($perms & 0x0200) ? 'T' : '-'));
